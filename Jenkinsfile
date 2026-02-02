@@ -25,16 +25,13 @@ cp hello.jar package/usr/local/bin/
 }
 }
 stage('Build DEB using FPM') {
-steps {
-sh '''
-fpm -s dir -t deb -n hello-java -v 1.0.${BU
-'''
-}
-}
-}
-post {
-success {
-archiveArtifacts artifacts: '*.deb'
-}
-}
+    steps {
+        sh '''
+        fpm -s dir -t deb \
+        -n hello-java \
+        -v 1.0 \
+        -C package \
+        usr
+        '''
+    }
 }
